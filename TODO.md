@@ -75,7 +75,9 @@
   - `NEWS_ANALYSIS_ENABLED`, `LLM_PROVIDER`, `LLM_DAILY_CALL_LIMIT`(기본 100), Cloudflare 계정 ID·토큰
 - [x] feat: SQLite 저장소와 마이그레이션 (`server/data/`, gitignore)
   - Node 내장 `node:sqlite` 사용. Node 22에서는 실행할 때 ExperimentalWarning이 한 줄 나온다 (동작에는 문제 없음)
-- [ ] feat: GDELT 수집기 (정규화, 중복 제거)
+- [x] feat: GDELT 수집기 (정규화, 중복 제거)
+  - [ ] 실제 GDELT 응답으로 필드 이름(`articles[].url/title/seendate/domain/language`) 확인 — 개발 중 첫 요청 두 번이 429로 거절돼 고정 응답만으로 테스트함. 주기 작업 커밋에서 한 번 실행해 확인한다
+  - GDELT는 요청을 5초에 한 번으로 제한하고, 거절·질의 오류는 JSON이 아닌 텍스트로 온다. 서버는 요청 사이를 10초 이상 둔다
 - [ ] feat: 판정 프롬프트와 JSON 검증 (매매 표현이 섞인 판정은 저장하지 않음)
 - [ ] feat: 하루 호출 상한 (상한에 닿으면 로그만 남기고 그날은 멈춤)
 - [ ] feat: LLM 공급자 인터페이스와 가짜(테스트용) 어댑터

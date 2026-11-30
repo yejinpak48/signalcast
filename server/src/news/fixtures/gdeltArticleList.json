@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "url": "https://www.news.example.com/markets/bitcoin-etf-flows/?utm_source=gdelt&id=7#comments",
+      "url_mobile": "",
+      "title": "  Bitcoin  ETF flows rise   for third week ",
+      "seendate": "20261130T031500Z",
+      "socialimage": "https://www.news.example.com/image.jpg",
+      "domain": "www.news.example.com",
+      "language": "English",
+      "sourcecountry": "United States"
+    },
+    {
+      "url": "https://news.example.com/markets/bitcoin-etf-flows?id=7",
+      "url_mobile": "",
+      "title": "Bitcoin ETF flows rise for third week (duplicate link)",
+      "seendate": "20261130T031000Z",
+      "socialimage": "",
+      "domain": "news.example.com",
+      "language": "English",
+      "sourcecountry": "United States"
+    },
+    {
+      "url": "https://chain.example.org/solana-outage-report",
+      "url_mobile": "",
+      "title": "Solana validators report brief outage",
+      "seendate": "20261130T024500Z",
+      "socialimage": "",
+      "domain": "chain.example.org",
+      "language": "English",
+      "sourcecountry": "United Kingdom"
+    },
+    {
+      "url": "https://economy.example.net/central-bank-rates",
+      "url_mobile": "",
+      "title": "Central bank holds rates steady",
+      "seendate": "20261130T020000Z",
+      "socialimage": "",
+      "domain": "economy.example.net",
+      "language": "English",
+      "sourcecountry": "United States"
+    },
+    {
+      "url": "ftp://files.example.com/crypto.txt",
+      "title": "Crypto market file",
+      "seendate": "20261130T010000Z",
+      "domain": "files.example.com",
+      "language": "English"
+    },
+    {
+      "url": "https://broken.example.com/ethereum-upgrade",
+      "title": "Ethereum upgrade date set",
+      "seendate": "2026-11-30 01:00",
+      "domain": "broken.example.com",
+      "language": "English"
+    },
+    {
+      "url": "https://wire.example.com/crypto-market-wrap",
+      "title": "Crypto market wrap: XRP and Dogecoin lead weekly moves",
+      "seendate": "20261130T000500Z",
+      "domain": "wire.example.com",
+      "language": ""
+    }
+  ]
+}

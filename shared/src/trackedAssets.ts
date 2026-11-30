@@ -8,14 +8,19 @@ export interface TrackedAssetDefinition {
   readonly id: string
   /** 화면에 보이는 한국어 이름 */
   readonly displayName: string
+  /**
+   * 해외 뉴스 검색어 (영어, 소문자). 제목에 이 단어가 있는 뉴스만 분석한다.
+   * 'SOL'처럼 다른 뜻으로 흔히 쓰이는 기호는 넣지 않는다.
+   */
+  readonly newsSearchTerms: readonly string[]
 }
 
 export const TRACKED_ASSET_DEFINITIONS = [
-  { id: 'BTC', displayName: '비트코인' },
-  { id: 'ETH', displayName: '이더리움' },
-  { id: 'XRP', displayName: '엑스알피' },
-  { id: 'SOL', displayName: '솔라나' },
-  { id: 'DOGE', displayName: '도지코인' },
+  { id: 'BTC', displayName: '비트코인', newsSearchTerms: ['bitcoin'] },
+  { id: 'ETH', displayName: '이더리움', newsSearchTerms: ['ethereum', 'ether'] },
+  { id: 'XRP', displayName: '엑스알피', newsSearchTerms: ['xrp', 'ripple'] },
+  { id: 'SOL', displayName: '솔라나', newsSearchTerms: ['solana'] },
+  { id: 'DOGE', displayName: '도지코인', newsSearchTerms: ['dogecoin'] },
 ] as const satisfies readonly TrackedAssetDefinition[]
 
 export type TrackedAssetId = (typeof TRACKED_ASSET_DEFINITIONS)[number]['id']

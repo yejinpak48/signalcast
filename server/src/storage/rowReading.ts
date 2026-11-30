@@ -14,3 +14,12 @@ export function readNullableStringColumn(row: DatabaseRow, column: string): stri
   if (value === null) return null
   return readStringColumn(row, column)
 }
+
+export function readIntegerColumn(row: DatabaseRow, column: string): number {
+  const value = row[column]
+  if (typeof value === 'bigint') return Number(value)
+  if (typeof value !== 'number' || !Number.isInteger(value)) {
+    throw new TypeError(`DB 열 ${column}의 값이 정수가 아닙니다`)
+  }
+  return value
+}

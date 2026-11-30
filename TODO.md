@@ -70,10 +70,11 @@
 - [x] 뉴스 소스 약관 비교 → GDELT DOC API 단독 (CoinDesk·CryptoPanic 무료 구간 종료 확인)
 - [x] LLM 공급자 비교 → Cloudflare Workers AI 무료 플랜
 - [x] docs: 2차 뉴스 소스·LLM 결정 기록
-- [ ] refactor: 추적 코인 목록을 공통 워크스페이스로 이동 (서버도 같은 목록을 씀)
-- [ ] feat: 서버 환경변수 확장과 `.env.example` (기능 플래그 기본 꺼짐)
+- [x] refactor: 추적 코인 목록을 공통 워크스페이스로 이동 (서버도 같은 목록을 씀)
+- [x] feat: 서버 환경변수 확장과 `.env.example` (기능 플래그 기본 꺼짐)
   - `NEWS_ANALYSIS_ENABLED`, `LLM_PROVIDER`, `LLM_DAILY_CALL_LIMIT`(기본 100), Cloudflare 계정 ID·토큰
-- [ ] feat: SQLite 저장소와 마이그레이션 (`server/data/`, gitignore)
+- [x] feat: SQLite 저장소와 마이그레이션 (`server/data/`, gitignore)
+  - Node 내장 `node:sqlite` 사용. Node 22에서는 실행할 때 ExperimentalWarning이 한 줄 나온다 (동작에는 문제 없음)
 - [ ] feat: GDELT 수집기 (정규화, 중복 제거)
 - [ ] feat: 판정 프롬프트와 JSON 검증 (매매 표현이 섞인 판정은 저장하지 않음)
 - [ ] feat: 하루 호출 상한 (상한에 닿으면 로그만 남기고 그날은 멈춤)

@@ -16,9 +16,12 @@ logs
 *.log
 npm-debug.log*
 
-# 로컬 데이터 (2차 이후 서버 저장소)
+# 로컬 데이터 (2차 이후 서버 저장소). WAL 모드의 -wal, -shm 파일도 포함
+server/data/
 *.sqlite
 *.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 *.db
 
 # 에디터와 OS

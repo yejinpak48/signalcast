@@ -43,7 +43,7 @@ describe('loadConfig: 뉴스 분석', () => {
     expect(loadConfig(ENABLED_ANALYSIS_ENVIRONMENT).newsAnalysis.cloudflareWorkersAi).toEqual({
       accountId: 'test-account',
       apiToken: 'test-token-value',
-      model: '@cf/qwen/qwen3-30b-a3b-fp8',
+      model: '@cf/google/gemma-4-26b-a4b-it',
     })
   })
 

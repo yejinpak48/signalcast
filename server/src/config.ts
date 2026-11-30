@@ -41,7 +41,11 @@ const MINIMUM_COLLECTION_INTERVAL_MINUTES = 15
 const DEFAULT_LLM_DAILY_CALL_LIMIT = 100
 /** 오타로 상한이 지나치게 커지는 것을 막는 값. 무료 한도 안에서 쓰는 전제다 */
 const MAXIMUM_LLM_DAILY_CALL_LIMIT = 1000
-const DEFAULT_CLOUDFLARE_WORKERS_AI_MODEL = '@cf/qwen/qwen3-30b-a3b-fp8'
+/**
+ * 무료 한도(하루 10,000 뉴런) 안에서 상한 100회를 다 써도 남도록 토큰당 뉴런이 적은 모델을 고른다.
+ * (2026-11 기준 입력 9,091 / 출력 27,273 뉴런 per M 토큰. 제목 10개 호출 한 번에 약 40뉴런)
+ */
+export const DEFAULT_CLOUDFLARE_WORKERS_AI_MODEL = '@cf/google/gemma-4-26b-a4b-it'
 
 export class ConfigError extends Error {
   override name = 'ConfigError'

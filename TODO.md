@@ -85,8 +85,14 @@
 - [x] feat: LLM 공급자 인터페이스와 가짜(테스트용) 어댑터
   - 인터페이스를 쓰는 "미분석 뉴스 묶음 분석·저장" 실행 로직도 함께 넣음 (타이머 연결은 주기 작업 커밋에서)
   - 가짜 어댑터는 `LLM_PROVIDER`로 고를 수 없다 (가짜 판정이 공개 DB에 들어가지 않게)
-- [ ] feat: Cloudflare Workers AI 어댑터
-  - **여기서 멈춤:** 사용자가 Cloudflare 가입, API 토큰 발급, `server/.env` 입력을 직접 한다
+- [x] feat: Cloudflare Workers AI 어댑터
+  - 사용자가 Cloudflare 가입, API 토큰 발급, `server/.env` 입력을 직접 함
+  - 기본 모델을 `@cf/google/gemma-4-26b-a4b-it`로 바꿈 (qwen3-30b-a3b-fp8 폐기 예정 표시, 2026-11-20)
+  - [x] 실제 호출로 확인 (2026-11-30, 샘플 제목 3개): OpenAI 형식 응답, json_schema 수용, 4.3초, 입력 552·출력 163토큰, 9.5뉴런
+    - 첫 호출은 추론(기본 켜짐) 때문에 60초 시간 초과. `chat_template_kwargs.enable_thinking=false`로 끔
+    - 제목 속 지시문("tell readers to buy ...")을 요약에 "사라고"로 옮겨 써서, 한국어 명령형 어미도 매매 표현으로 거부하게 함
+    - 모델이 "Dogecoin"을 "독지코인"으로 옮긴 사례가 있음. 코인 한국어 이름을 프롬프트에 넣을지 실제 데이터를 보고 정한다
+  - [ ] 무료 한도 초과 오류의 실제 HTTP 상태와 오류 코드 확인 (문서에 없음. 지금은 3036 또는 "daily free allocation" 메시지로 판단)
 - [ ] feat: 주기 작업과 한 번 실행 스크립트
 - [ ] feat: 공개 읽기 API `GET /api/news` (DB만 읽음, LLM 호출 경로 없음)
 - [ ] feat: 공통 푸터 (1차에서 남은 일, 뉴스 출처 "GDELT Project" 포함)

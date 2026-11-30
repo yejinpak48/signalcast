@@ -1,3 +1,4 @@
+import { TRACKED_ASSET_DEFINITIONS, type TrackedAssetDefinition } from '@signalcast/shared'
 import type { MarketReference } from '../../shared/market/marketStore'
 import { removeDuplicateMarkets } from '../../shared/market/marketStore'
 
@@ -11,7 +12,7 @@ export interface TrackedAsset {
   foreignMarket: MarketReference
 }
 
-function createTrackedAsset(id: string, displayName: string): TrackedAsset {
+function createTrackedAsset({ id, displayName }: TrackedAssetDefinition): TrackedAsset {
   return {
     id,
     displayName,
@@ -21,16 +22,10 @@ function createTrackedAsset(id: string, displayName: string): TrackedAsset {
 }
 
 /**
- * 김프를 보여줄 코인 목록. 한 줄을 더하면 실시간 구독, 계산, 화면이 함께 붙는다.
- * 업비트 원화 마켓과 바이낸스 USDT 마켓이 모두 있는 코인만 넣는다.
+ * 김프를 보여줄 코인 목록. 코인 자체는 @signalcast/shared에서 한 줄로 추가하고,
+ * 여기서는 각 코인의 업비트 원화 마켓과 바이낸스 USDT 마켓을 붙인다.
  */
-export const TRACKED_ASSETS: readonly TrackedAsset[] = [
-  createTrackedAsset('BTC', '비트코인'),
-  createTrackedAsset('ETH', '이더리움'),
-  createTrackedAsset('XRP', '엑스알피'),
-  createTrackedAsset('SOL', '솔라나'),
-  createTrackedAsset('DOGE', '도지코인'),
-]
+export const TRACKED_ASSETS: readonly TrackedAsset[] = TRACKED_ASSET_DEFINITIONS.map(createTrackedAsset)
 
 /** 테더 김프 계산에 쓰는 업비트 USDT 원화 마켓 */
 export const UPBIT_USDT_MARKET: MarketReference = { exchange: 'upbit', symbol: 'KRW-USDT' }

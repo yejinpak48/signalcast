@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    /* 빌드 결과물은 @signalcast/shared의 dist를 쓴다 (shared를 먼저 빌드한다) */
+    "customConditions": []
+  }
+}

@@ -9,6 +9,9 @@
     "skipLibCheck": true,
     "noEmit": true,
 
+    /* 개발·타입 검사에서는 @signalcast/shared의 TS 소스를 바로 읽는다 (빌드 설정에서는 끈다) */
+    "customConditions": ["signalcast-source"],
+
     /* 타입 검사: strict와 추가 안전 옵션 */
     "strict": true,
     "noUncheckedIndexedAccess": true,

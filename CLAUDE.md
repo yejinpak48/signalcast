@@ -132,6 +132,8 @@
 - npm workspaces 모노레포
   - `web/` — Vite + React + TypeScript
   - `server/` — Node + Hono + TypeScript
+  - `shared/` — 웹과 서버가 함께 쓰는 순수 TS (추적 코인 목록, 뉴스 판정 타입)
+    - 개발·테스트·타입 검사는 `signalcast-source` export 조건으로 TS 소스를 바로 읽고, 빌드는 `shared/dist`를 쓴다.
 - 캔들·프리미엄 차트: lightweight-charts
 - TypeScript **strict 모드** (공통 `tsconfig.base.json`에서 켜고 각 워크스페이스가 상속)
 - 린트: oxlint, 테스트: vitest (순수 로직 위주)

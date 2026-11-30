@@ -4,13 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
-    "build": "tsc -p tsconfig.json --noEmit false --outDir dist",
+    "dev": "tsx watch --conditions=signalcast-source --env-file-if-exists=.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json",
     "start": "node --env-file-if-exists=.env dist/index.js"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
+    "@signalcast/shared": "0.0.0",
     "hono": "^4.13.20"
   },
   "devDependencies": {

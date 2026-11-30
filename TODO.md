@@ -18,6 +18,8 @@
   - 공개 데모 화면이 샘플 데이터만 쓰는지 확인
 - [ ] 커밋 기록 전체에 비밀 값이 없는지 확인 (모든 브랜치 포함, 시크릿 스캐너로 전체 기록 검사)
 - [ ] LLM 하루 호출 상한이 설정돼 있는지 확인
+- [ ] Cloudflare Workers AI 무료 플랜 조건 다시 확인 (데이터 학습 미사용, 한도 초과 시 과금 없이 멈춤, 결제 수단 미등록)
+- [ ] 화면에 "뉴스 출처: GDELT Project"와 링크가 보이는지 확인
 - [ ] lightweight-charts 출처 표시(TradingView) 조건을 지키고 있는지 확인
 - [ ] 라이선스 선택 — 아래 선택지를 정리해서 사용자에게 물어본다
   - MIT: 가장 단순하고 널리 쓰임. 누구나 자유롭게 재사용 가능
@@ -63,8 +65,27 @@
 - [ ] 1차 마무리: 화면 문구에서 매매 표현 검사, 사용자 확인 후 push
 
 ### 2차: 뉴스 영향 분석
-- [ ] CoinDesk Data API, CryptoPanic 무료 API 약관 다시 읽고 출처 표시 방법 정리
-- [ ] LLM 공급자와 모델, 하루 호출 상한 기본값 정하기
+1차 남은 작업(차트, 알림)보다 먼저 진행한다. 결정 사항은 CLAUDE.md "2차에서 확정한 결정" 참고.
+
+- [x] 뉴스 소스 약관 비교 → GDELT DOC API 단독 (CoinDesk·CryptoPanic 무료 구간 종료 확인)
+- [x] LLM 공급자 비교 → Cloudflare Workers AI 무료 플랜
+- [x] docs: 2차 뉴스 소스·LLM 결정 기록
+- [ ] refactor: 추적 코인 목록을 공통 워크스페이스로 이동 (서버도 같은 목록을 씀)
+- [ ] feat: 서버 환경변수 확장과 `.env.example` (기능 플래그 기본 꺼짐)
+  - `NEWS_ANALYSIS_ENABLED`, `LLM_PROVIDER`, `LLM_DAILY_CALL_LIMIT`(기본 100), Cloudflare 계정 ID·토큰
+- [ ] feat: SQLite 저장소와 마이그레이션 (`server/data/`, gitignore)
+- [ ] feat: GDELT 수집기 (정규화, 중복 제거)
+- [ ] feat: 판정 프롬프트와 JSON 검증 (매매 표현이 섞인 판정은 저장하지 않음)
+- [ ] feat: 하루 호출 상한 (상한에 닿으면 로그만 남기고 그날은 멈춤)
+- [ ] feat: LLM 공급자 인터페이스와 가짜(테스트용) 어댑터
+- [ ] feat: Cloudflare Workers AI 어댑터
+  - **여기서 멈춤:** 사용자가 Cloudflare 가입, API 토큰 발급, `server/.env` 입력을 직접 한다
+- [ ] feat: 주기 작업과 한 번 실행 스크립트
+- [ ] feat: 공개 읽기 API `GET /api/news` (DB만 읽음, LLM 호출 경로 없음)
+- [ ] feat: 공통 푸터 (1차에서 남은 일, 뉴스 출처 "GDELT Project" 포함)
+- [ ] feat: 뉴스 영향 화면
+- [ ] docs: README 갱신, 화면 문구 매매 표현 검사
+- [ ] 무료 호스팅 위치 정하기 (데모 공개 전)
 
 ### 3차: 분석 검증
 - [ ] 검증용 과거 가격을 어디서 계산할지 정하기 (서버가 시세를 저장·재제공하지 않는다는 규칙과 충돌하지 않게)
